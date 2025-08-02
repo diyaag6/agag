@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ILY Adam</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    nav {
+      display: flex;
+      background-color: #ffb6c1;
+      padding: 1rem;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      background-color: #fff;
+      border-radius: 20px;
+      margin: 0.2rem;
+    }
+    section {
+      display: none;
+      padding: 2rem;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    section.active {
+      display: block;
+    }
+    iframe {
+      border-radius: 12px;
+      width: 100%;
+      max-width: 600px;
+      height: 352px;
+      border: none;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      margin: 0.5rem 0;
+    }
+    #ilyBtn {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 20px;
+      animation: fadeOut 3s ease forwards;
+      pointer-events: none;
+    }
+    @keyframes fadeOut {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" onclick="showSection('homeSection')">Home</a>
+    <a href="#" onclick="showSection('countdownSection')">cant wait to see you</a>
+    <a href="#" onclick="showSection('clockSection')">Time</a>
+    <a href="#" onclick="showSection('musicSection')">made me think of you</a>
+    <a href="#" onclick="showSection('watchlistSection')">Watchlist</a>
+  </nav>
+
+  <section id="homeSection" class="active">
+    <h2>for whenever im not around, i love you my baby u mean so much to me</h2>
+    <button id="ilyBtn" onclick="showLove()">ily</button>
+    <audio id="dingSound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+  </section>
+
+  <section id="countdownSection">
+    <h2>cant wait to see you</h2>
+    <p id="countdown">...</p>
+  </section>
+
+  <section id="clockSection">
+    <h2>TIME</h2>
+    <p>me: <span id="myTime"></span></p>
+    <p>you: <span id="hisTime"></span></p>
+  </section>
+
+  <section id="musicSection">
+    <h2>made me think of you</h2>
+    <p id="lyricDisplay">kiss me all over</p>
+    <iframe src="https://open.spotify.com/embed/track/0rWF5FdQvfQD46gLME2Zx9?utm_source=generator" loading="lazy"></iframe>
+    <br><br>
+    <iframe src="https://open.spotify.com/embed/playlist/1pTgG5EB95McQzjFseR7mG?utm_source=generator&theme=0" loading="lazy"></iframe>
+  </section>
+
+  <section id="watchlistSection">
+    <h2>Watchlist</h2>
+    <ul>
+      <li>boys</li>
+      <li>breaking bad</li>
+      <li>better call saul</li>
+    </ul>
+  </section>
+
+  <script>
+    let clickCount = 0;
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function showLove() {
+      clickCount++;
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      const size = Math.floor(Math.random() * 30) + 20;
+      heart.style.fontSize = `${size}px`;
+      heart.textContent = '♡';
+      const x = Math.random() * (window.innerWidth - 50);
+      const y = Math.random() * (window.innerHeight - 200) + 100;
+      heart.style.left = `${x}px`;
+      heart.style.top = `${y}px`;
+      document.body.appendChild(heart);
+
+      // Remove after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+
+      // Update button text
+      document.getElementById("ilyBtn").textContent = `ily ${clickCount}`;
+
+      // Play ding sound
+      const sound = document.getElementById("dingSound");
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    const countdown = () => {
+      const meetDate = new Date("2025-12-25T00:00:00");
+      const now = new Date();
+      const diff = meetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerText = "type: message for when countdown ends";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("countdown").innerText = `${days} days left`;
+    };
+    setInterval(countdown, 1000);
+    countdown();
+
+    const updateClocks = () => {
+      const now = new Date();
+      document.getElementById("myTime").innerText = now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" });
+      document.getElementById("hisTime").innerText = now.toLocaleTimeString("en-GB", { timeZone: "Europe/Stockholm" });
+    };
+    setInterval(updateClocks, 1000);
+    updateClocks();
+  </script>
+
+</body>
+</html>
